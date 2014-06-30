@@ -1,0 +1,3 @@
+An instant messenger service in java using sockets and threads.
+UI: Jave Swing
+Status: Incomplete.
