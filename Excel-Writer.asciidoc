@@ -1,0 +1,3 @@
+Converting Fixed field length flat file into EXCEL.
+UI: JAVA Swing
+Status: Incomplete
