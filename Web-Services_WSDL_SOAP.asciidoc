@@ -1,0 +1,161 @@
+14/06/2013
+Webservice is a way to communicate over a network (Mostly World Wide Web or you can say internet).
+It’s a software function which is provided at a network address over the web or cloud.
+Anyone can consume or provide a webservice, located on a network.
+
+Webservice Consumer needs to know the network addrees, input/output data type, format, protocol, and operations etc of webservice while Webservice Provider needs to provide similar information to expose any software function or application as a webservice.
+
+To achieve this, a standard language is defined by w3c org i.e. WSDL (Webservice description language).
+A WSDL contains all the information that needs to access a webservice over a network.
+
+In technical terms, a WSDL document uses the following elements in the definition of webservices:
+
+•	Types– a container for data type definitions using some type system (such as XSD). 
+•	Message– an abstract, typed definition of the data being communicated. 
+•	Operation– an abstract description of an action supported by the service. 
+•	Port Type–an abstract set of operations supported by one or more endpoints. 
+•	Binding– a concrete protocol and data format specification for a particular port type. 
+•	Port– a single endpoint defined as a combination of a binding and a network address. 
+•	Service– a collection of related endpoints. 
+Now from WSDL, you know where is a particular webservice is located over a network and which data format, protocol etc will be used to get desired response from webservice. 
+
+If you are unable to understand these technical details, remember End point url or Endpoint Address destination. It can be found under <soap:address location> tab under <wsdl:service name> tab  in wsdl.
+This is where your request message will go and appropriate operation will be executed and a response will be return to you.
+
+3/1/2014
+Web service:
+As name suggest web service means any service which can be accessed on web or internet.
+Web services provide a means for software to interoperate across programming languages, operating systems and platforms.
+•	The primary goal of the XML Web services architecture is to allow programs written in different languages on different platforms to communicate with each other in a standards-based way.
+
+
+WSDL:
+•	WSDL describes a Web service.
+•	It specifies the location of the service and the operations (or methods) the service exposes.
+
+(Ref: w3c.org)
+WSDL skeleton:
+<definitions>
+<types>
+   definition of types........
+</types>
+<message>
+   definition of a message....
+</message>
+<portType>
+   definition of a port.......
+</portType>
+<binding>
+   definition of a binding....
+</binding>
+</definitions> 
+
+WSDl-Ports:
+•	It defines a web service, the operations that can be performed, and the messages that are involved.
+•	The <portType> element can be compared to a function library (or a module, or a class) in a traditional programming language.
+
+Example:
+<message name="getTermRequest"> 
+  <part name="term" type="xs:string"/>
+</message>
+<message name="getTermResponse">  
+ <part name="value" type="xs:string"/>
+</message>
+<portType name="glossaryTerms">
+  <operation name="getTerm">
+      <input message="getTermRequest"/>
+      <output message="getTermResponse"/>
+  </operation>
+</portType>
+
+WSDL-Message:
+•	The <message> element defines the data elements of an operation.
+•	Each messages can consist of one or more parts. The parts can be compared to the parameters of a function call in a traditional programming language. 
+•	The message elements defines the parts of each message and the associated data types.
+Example:
+<message name="getTermRequest">  
+ <part name="term" type="xs:string"/>
+</message>
+<message name="getTermResponse">  
+ <part name="value" type="xs:string"/>
+</message>
+
+<portType name="glossaryTerms">
+  <operation name="getTerm">
+      <input message="getTermRequest"/>
+      <output message="getTermResponse"/>
+  </operation>
+</portType>
+
+
+WSDL Types & Binidng:
+
+•	The <binding> element defines the message format and protocol details for each port.
+•	The binding element has two attributes - the name attribute and the type attribute.
+•	The name attribute (you can use any name you want) defines the name of the binding, and the type attribute points to the port for the binding, in this case the "glossaryTerms" port. 
+•	The operation element defines each operation that the port exposes. 
+Example:
+<binding type="glossaryTerms" name="b1">
+<soap:binding style="document"transport="http://schemas.xmlsoap.org/soap/http" /> 
+<operation>    
+<soap:operation     soapAction="http://example.com/getTerm"/>    <input>    
+  <soap:body use="literal"/>    
+</input>    
+<output>   
+   <soap:body use="literal"/>  
+  </output>
+  </operation>
+</binding> 
+
+SOAP:
+•	SOAP is a communication protocol 
+•	SOAP is for communication between applications 
+•	SOAP is a format for sending messages 
+•	SOAP is designed to communicate via Internet 
+•	SOAP is platform independent 
+•	SOAP is language independent 
+•	SOAP is based on XML 
+•	SOAP is simple and extensible 
+•	SOAP will be developed as a W3C standard 
+•	SOAP defines a communication framework that allows for such features to be added down the road as layered extensions
+•	SOAP can be used over any transport protocol such as TCP, HTTP, SMTP, or even MSMQ 
+•	Third, SOAP allows for any programming model 
+•	SOAP can be implemented under different styles of messaging. (RPC, Document)
+
+
+SOAP Protocol Binding:
+SOAP enables message exchange over a variety of underlying protocols. Since the SOAP messaging framework is independent of the underlying protocol, each intermediary could choose to use a different communications protocol without affecting the SOAP message. Standard protocol bindings are necessary, however, to ensure high levels of interoperability across SOAP applications and infrastructure.
+SOAP Envelop:
+•	Envelope Element is the root tag of SOAP Document
+•	(Optional) Header Element contains application specific information (like authentication, payment etc) about the SOAP Message.  If header element is present it must be the first element inside the Envelope
+•	(Required) Body Element contains the actual SOAP message intended for the ultimate end point of the service
+•	(Optional) Fault Elements contain Error information.
+SOAP envelop skeleton:
+<?xml version="1.0"?>
+<soap:Envelope
+xmlns:soap="http://www.w3.org/2001/12/soap-envelope"
+soap:encodingStyle="http://www.w3.org/2001/12/soap-encoding">
+<soap:Header>
+  ...
+  ...
+</soap:Header>
+<soap:Body>
+  ...
+  ...
+  <soap:Fault>
+    ...
+    ...
+  </soap:Fault>
+</soap:Body>
+</soap:Envelope>
+
+
+
+SOAP vs REST:
+http://javapapers.com/web-service/rest-vs-soap/
+
+SOAP Action:
+http://michelchristianen.blogspot.com/2011/02/understanding-soapaction-mystery_5785.html
+
+It’s a kind of indicator, which is used by servers to filter out request messages without being process message payload.
+Like there is a webservice which is performing several operation on a particular port. So using soap action we can indicate that particular request will call a particular operation using soap action. It enhances the performance and processing speed of server.
