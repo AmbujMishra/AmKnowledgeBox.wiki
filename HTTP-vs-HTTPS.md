@@ -1,7 +1,9 @@
+# HTTP vs HTTPS
 This article is intended to provide basic understanding and differentiation between HTTP and HTTPS.
 Generally we use two protocols to communicate between client and server over internet.
-HTTP
-HTTPS
+
+HTTP & HTTPS
+
 HTTP doesn’t incorporate any security over outgoing and incoming request and response. It's like sending plain text over internet.
 That means any third party can interfere our message. Though it uses encoding techniques like UTF-8 etc. but it can be easily decoded. 
 Example: Non secured information provider website like wiki, Google search etc. use it.
