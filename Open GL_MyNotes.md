@@ -23,4 +23,5 @@ How does OpenGL determine this? This is determined by the order of the vertices 
 
 **5/12/2014**  
 
-Spritebatch, TextureRegion and Sprite: good read in this link, [Link](https://github.com/libgdx/libgdx/wiki/Spritebatch%2C-Textureregions%2C-and-Sprites)
+Spritebatch, TextureRegion and Sprite: good read in this link, [Link](https://github.com/libgdx/libgdx/wiki/Spritebatch%2C-Textureregions%2C-and-Sprites)  
+There is a good article on viewprt and camera in above link. [Link](http://www.badlogicgames.com/wordpress/?p=1550)
