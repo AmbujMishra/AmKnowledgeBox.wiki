@@ -25,4 +25,5 @@ How does OpenGL determine this? This is determined by the order of the vertices 
 
 Spritebatch, TextureRegion and Sprite: good read in this link, [Link](https://github.com/libgdx/libgdx/wiki/Spritebatch%2C-Textureregions%2C-and-Sprites)  
 There is a good article on viewprt and camera in above link. [Link](http://www.badlogicgames.com/wordpress/?p=1550)  
-Covered: Texture, SpriteBatch, TextureRegion, Sprite, Tinting, Blending
+Covered: Texture, SpriteBatch, TextureRegion, Sprite, Tinting, Blending  
+Using physics in libgdx, nice read, [Link](https://github.com/libgdx/libgdx/wiki/Box2d)
