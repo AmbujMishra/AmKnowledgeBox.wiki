@@ -2,4 +2,4 @@
 
 Screen and Game Class in libGDX:
 [Here](https://code.google.com/p/libgdx-users/wiki/ScreenAndGameClasses)
-(Gbits is build using above concept)
+(Gbits is build on using above concept)
