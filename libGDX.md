@@ -1,3 +1,15 @@
+**#29APR2015**
+My Style (AM Design)
+This is a standard design which i follow while creating game using libgdx.
+
+Main Class: It contains public static void main method. You can include configuration using LwjglApplicationConfiguration, if you like. Then call you application/game starter class using LwjglApplication.
+
+Game Starter Class: This class will extends Game (libgdx API) class. It is easier to initialize all resources, variables and screens etc in this class and keep a track on it. Also keep a instance of this class in all of your game class to access common game resources and methods etc. Example: GbitsGame class.
+
+First Screen Class: This will be the first screen which will be called from Game Starter class. From this screen you can switch on to other sceens as required. For example MainMenuScreen class. It can also be used to create stages which can be used further to add various actors. For example StageScreen class.
+
+Other Screens/Class: There could be other screens or actors can be added using different classes.
+It is easier way to handle variou screens simultaneously. 
 **#25JAN2015**
 
 Screen and Game Class in libGDX:
