@@ -1,4 +1,5 @@
 ​import groovy.xml.XmlUtil
+
 def fn="101"
 
 def xmltest ='<MessageProcessingLogs><MessageProcessingLog><Status>COMPLETED</Status><ApplicationMessageId></ApplicationMessageId></MessageProcessingLog><MessageProcessingLog><Status>COMPLETED</Status><ApplicationMessageId>101</ApplicationMessageId></MessageProcessingLog></MessageProcessingLogs>'
@@ -21,12 +22,15 @@ println XmlUtil.serialize(mpl)
 
 
 Output:
+
 101
+
 <result><status>TRUE</status></result>
+
 <?xml version="1.0" encoding="UTF-8"?><MessageProcessingLogs>
   <MessageProcessingLog>
     <Status>COMPLETED</Status>
     <ApplicationMessageId>101</ApplicationMessageId>
   </MessageProcessingLog>
 </MessageProcessingLogs>
-***
+
